@@ -35,11 +35,31 @@ body {
   background-image:
     linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.75)),
     url("Visions/beneath_the_ocean.png");
-  background-size: 50%;
+  background-size: 60%;
   background-position: center top;
   background-repeat: no-repeat;
   background-color: black;
   background-attachment: fixed;
+}
+
+/* FADE LATERAL SUAVE */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+  to right,
+  rgba(0,0,0,1) 0%,
+  rgba(0,0,0,0.9) 10%,
+  rgba(0,0,0,0.4) 20%,
+  rgba(0,0,0,0) 35%,
+  rgba(0,0,0,0) 60%,
+  rgba(0,0,0,0.4) 80%,
+  rgba(0,0,0,0.9) 90%,
+  rgba(0,0,0,1) 100%
+);
 }
 
 /* CAMADAS DE FUNDO */
@@ -49,7 +69,7 @@ body {
   left: 50%;
   transform: translate(-50%, -50%);
   width: 800px;
-  opacity: 0.025;
+  opacity: 0.033;
   pointer-events: none;
   z-index: 0;
 }
@@ -57,12 +77,12 @@ body {
 .bg-text {
   position: fixed;
   top: 18%;
-  left: 6%;
-  width: 88%;
+  left: 9%;
+  width: 85%;
   font-family: 'Adler', serif;
   font-size: 8rem;
   line-height: 0.95;
-  opacity: 0.045;
+  opacity: 0.047;
   letter-spacing: 1px;
   pointer-events: none;
   z-index: 0;
@@ -164,7 +184,6 @@ body {
   display: flex;
   flex-direction: column;
   gap: 6px;
-
   opacity: 0;
   transition: all 0.3s ease;
 }
@@ -214,6 +233,18 @@ a {
   body {
     background-size: cover;
     background-position: center;
+  }
+
+  body::before {
+    background: linear-gradient(
+      to right,
+      rgba(0,0,0,0.55) 0%,
+      rgba(0,0,0,0.14) 6%,
+      rgba(0,0,0,0) 14%,
+      rgba(0,0,0,0) 86%,
+      rgba(0,0,0,0.14) 94%,
+      rgba(0,0,0,0.55) 100%
+    );
   }
 
   .bg-logo {
@@ -305,8 +336,8 @@ a {
   </a>
 
   <div class="link-side-group">
-    <a href="https://instagram.com/oceanofdespairofficial" target="_blank">(WhatsApp)</a>
-    <a href="https://instagram.com/oceanofdespairofficial" target="_blank">(E-mail)</a>
+    <a href="https://instagram.com/oceanofdespairofficial" target="_blank" rel="noopener noreferrer">(WhatsApp)</a>
+    <a href="https://instagram.com/oceanofdespairofficial" target="_blank" rel="noopener noreferrer">(E-mail)</a>
   </div>
 </div>
 ```
