@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Us</title>
+
+<style>
+
+/* FONTE */
+@font-face {
+  font-family: 'Adler';
+  src: url('Sigil/Adler.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: serif;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.75)),
+    url("Visions/beneath_the_ocean.png");
+  background-size: 50%;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-color: black;
+  background-attachment: fixed;
+}
+
+/* CAMADAS DE FUNDO */
+.bg-logo {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-text {
+  position: fixed;
+  top: 18%;
+  left: 6%;
+  width: 88%;
+  font-family: 'Adler', serif;
+  font-size: 8rem;
+  line-height: 0.95;
+  opacity: 0.045;
+  letter-spacing: 1px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-line-left {
+  display: block;
+  text-align: left;
+}
+
+.bg-line-right {
+  display: block;
+  text-align: right;
+  margin-top: 12px;
+}
+
+.bg-line-center {
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* CONTEÚDO PRINCIPAL */
+.container {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 35px;
+}
+
+.symbol {
+  width: 200px;
+  height: auto;
+  opacity: 0.95;
+  filter:
+    drop-shadow(0 0 12px rgba(255,255,255,0.12))
+    drop-shadow(0 0 30px rgba(255,255,255,0.08));
+  animation: breathe 6s ease-in-out infinite;
+}
+
+.mantra {
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+/* LINKS */
+.links {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.link-item {
+  position: relative;
+  font-size: 0.95rem;
+  letter-spacing: 3px;
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.link-item:hover {
+  opacity: 1;
+}
+
+.link-item a {
+  position: relative;
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+}
+
+.link-main {
+  display: inline-block;
+}
+
+.link-side {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translate(12px, -50%);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  opacity: 0;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+}
+
+.link-side-group {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translate(12px, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.link-side-group a {
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  color: white;
+  text-decoration: none;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.link-side-group a:hover {
+  opacity: 1;
+}
+
+.link-item:hover .link-side,
+.link-item:hover .link-side-group {
+  opacity: 0.7;
+}
+
+.link-item:hover span {
+  opacity: 0.7;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+}
+
+/* ANIMAÇÃO */
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+  body {
+    background-size: cover;
+    background-position: center;
+  }
+
+  .bg-logo {
+    width: 500px;
+    opacity: 0.03;
+  }
+
+  .bg-text {
+    top: 12%;
+    left: 5%;
+    width: 90%;
+    font-size: 3.5rem;
+    line-height: 1;
+    opacity: 0.05;
+  }
+
+  .bg-line-right,
+  .bg-line-center {
+    margin-top: 8px;
+  }
+
+  .mantra {
+    font-size: 1rem;
+  }
+
+  .link-side,
+.link-side-group {
+  display: none;
+}
+
+  .link-item a {
+    padding-right: 0;
+  }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<img src="Visions/logo.png" class="bg-logo" alt="Background Logo">
+
+<div class="bg-text">
+  <span class="bg-line-left">Descend.</span>
+  <span class="bg-line-right">The Ocean remembers.</span>
+  <span class="bg-line-center">Despair remains.</span>
+</div>
+
+<div class="container">
+
+  <img src="Visions/symbol.png" alt="Symbol" class="symbol">
+
+  <div class="mantra">
+    Step into the Ocean — and be claimed by despair.
+  </div>
+
+  <div class="links">
+
+```
+<div class="link-item">
+  <a href="https://instagram.com/oceanofdespairofficial" target="_blank" rel="noopener noreferrer">
+    <span class="link-main">FOLLOW THE CURRENT</span>
+    <span class="link-side">(Instagram)</span>
+  </a>
+</div>
+
+<div class="link-item">
+  <a href="https://instagram.com/oceanofdespairofficial" target="_blank" rel="noopener noreferrer">
+    <span class="link-main">HEAR WHAT REMAINS</span>
+    <span class="link-side">(Streaming)</span>
+  </a>
+</div>
+
+<div class="link-item multi">
+  <a href="https://instagram.com/oceanofdespairofficial" target="_blank" rel="noopener noreferrer">
+    <span class="link-main">SPEAK — IF YOU MUST</span>
+  </a>
+
+  <div class="link-side-group">
+    <a href="https://instagram.com/oceanofdespairofficial" target="_blank">(WhatsApp)</a>
+    <a href="https://instagram.com/oceanofdespairofficial" target="_blank">(E-mail)</a>
+  </div>
+</div>
+```
+
+  </div>
+
+</div>
+
+</body>
+</html>
