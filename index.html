@@ -147,7 +147,7 @@ body {
   position: absolute;
   left: 100%;
   top: 50%;
-  transform: translate(12px, -50%);
+  transform: translate(16px, -50%);
   font-size: 0.75rem;
   letter-spacing: 1px;
   opacity: 0;
@@ -211,6 +211,25 @@ a {
 
 /* RESPONSIVO */
 @media (max-width: 600px) {
+
+  .link-side,
+  .link-side-group {
+    display: block;
+    position: static;
+    transform: none;
+    opacity: 0.7;
+    margin-top: 6px;
+  }
+
+  .link-side-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+  }
+
+}
+
   body {
     background-size: cover;
     background-position: center;
@@ -239,10 +258,6 @@ a {
     font-size: 1rem;
   }
 
-  .link-side,
-.link-side-group {
-  display: none;
-}
 
   .link-item a {
     padding-right: 0;
@@ -268,7 +283,7 @@ a {
   <img src="Visions/symbol.png" alt="Symbol" class="symbol">
 
   <div class="mantra">
-    Step into the Ocean — and be claimed by despair.
+    Step into the Ocean — and be claimed by Despair.
   </div>
 
   <div class="links">
